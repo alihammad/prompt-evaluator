@@ -66,13 +66,41 @@ pip install prompt-evaluator
 
 ## Quick Start
 
-### Interactive Evaluation (Easiest)
+### Option 1: Web UI (Recommended for Most Users)
+
+The easiest way to use Prompt Evaluator with a clean, intuitive interface:
+
+```bash
+python web_app.py
+```
+
+Then open `http://localhost:5000` in your browser.
+
+For detailed web UI instructions, see [WEB_UI_GUIDE.md](WEB_UI_GUIDE.md)
+
+**Web UI Features:**
+- 🎨 Clean, minimalistic interface with light colors
+- 📝 Simple form for task description and prompt template
+- ➕ Easy parameter management
+- 📊 Real-time progress tracking
+- 📥 Direct download links for JSON and HTML results
+
+### Option 2: Interactive CLI
+
+For command-line lovers:
 
 ```bash
 python evaluate.py
 ```
 
-This launches an interactive wizard:
+This launches an interactive wizard that guides you through:
+1. Describing your task
+2. Defining input parameters
+3. Setting number of test cases
+4. Adding optional grading criteria
+5. Entering your prompt template
+
+Example workflow:
 
 ```
 PROMPT EVALUATOR

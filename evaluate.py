@@ -74,12 +74,7 @@ def main():
     print()
     
     try:
-        dataset = evaluator.generate_dataset(
-            task_description=task_description,
-            prompt_inputs_spec=prompt_inputs_spec,
-            num_cases=num_cases,
-            output_file="dataset.json",
-        )
+        dataset = evaluator.generate_dataset(task_description=task_description, prompt_inputs_spec=prompt_inputs_spec, num_cases=num_cases, output_file="dataset.json")
         print(f"\n✓ Dataset generated successfully ({len(dataset)} test cases)")
     except Exception as e:
         print(f"✗ Error generating dataset: {e}")
@@ -130,13 +125,7 @@ def main():
     print()
     
     try:
-        results = evaluator.run_evaluation(
-            run_prompt_function=run_prompt,
-            dataset_file="dataset.json",
-            extra_criteria=extra_criteria,
-            json_output_file="evaluation_results.json",
-            html_output_file="evaluation_report.html",
-        )
+        results = evaluator.run_evaluation(run_prompt_function=run_prompt, dataset_file="dataset.json", extra_criteria=extra_criteria, json_output_file="evaluation_results.json", html_output_file="evaluation_report.html")
     except Exception as e:
         print(f"✗ Error running evaluation: {e}")
         return

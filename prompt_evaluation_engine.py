@@ -321,24 +321,12 @@ class PromptEvaluator:
             val = value.replace("\n", "\\n")
             example_prompt_inputs += f'"{key}": str # {val},'
 
-        rendered_prompt = self.render(
-            dedent(prompt),
-            {
-                "task_description": task_description,
-                "num_cases": num_cases,
-                "prompt_inputs": example_prompt_inputs,
-            },
-        )
+        rendered_prompt = self.render(dedent(prompt), {"task_description": task_description, "num_cases": num_cases, "prompt_inputs": example_prompt_inputs})
 
         messages = []
         add_user_message(messages, rendered_prompt)
         add_assistant_message(messages, "```json")
-        text = chat(
-            messages,
-            stop_sequences=["```"],
-            system=system_prompt,
-            temperature=1.0,
-        )
+        text = chat(messages, stop_sequences=["```"], system=system_prompt, temperature=1.0)
 
         return json.loads(text)
 
@@ -421,25 +409,12 @@ class PromptEvaluator:
 
         system_prompt = "You are a test case creator specializing in designing evaluation scenarios."
 
-        rendered_prompt = self.render(
-            dedent(prompt),
-            {
-                "allowed_keys": allowed_keys,
-                "task_description": task_description,
-                "idea": idea,
-                "example_prompt_inputs": example_prompt_inputs,
-            },
-        )
+        rendered_prompt = self.render(dedent(prompt), {"allowed_keys": allowed_keys, "task_description": task_description, "idea": idea, "example_prompt_inputs": example_prompt_inputs})
 
         messages = []
         add_user_message(messages, rendered_prompt)
         add_assistant_message(messages, "```json")
-        text = chat(
-            messages,
-            stop_sequences=["```"],
-            system=system_prompt,
-            temperature=0.7,
-        )
+        text = chat(messages, stop_sequences=["```"], system=system_prompt, temperature=0.7)
 
         test_case = json.loads(text)
         test_case["task_description"] = task_description
@@ -447,35 +422,17 @@ class PromptEvaluator:
 
         return test_case
 
-    def generate_dataset(
-        self,
-        task_description,
-        prompt_inputs_spec={},
-        num_cases=1,
-        output_file="dataset.json",
-    ):
+    def generate_dataset(self, task_description, prompt_inputs_spec={}, num_cases=1, output_file="dataset.json"):
         """Generate test dataset based on task description and save to file."""
-        ideas = self.generate_unique_ideas(
-            task_description, prompt_inputs_spec, num_cases
-        )
+        ideas = self.generate_unique_ideas(task_description, prompt_inputs_spec, num_cases)
 
         dataset = []
         completed = 0
         total = len(ideas)
         last_reported_percentage = 0
 
-        with concurrent.futures.ThreadPoolExecutor(
-            max_workers=self.max_concurrent_tasks
-        ) as executor:
-            future_to_idea = {
-                executor.submit(
-                    self.generate_test_case,
-                    task_description,
-                    idea,
-                    prompt_inputs_spec,
-                ): idea
-                for idea in ideas
-            }
+        with concurrent.futures.ThreadPoolExecutor(max_workers=self.max_concurrent_tasks) as executor:
+            future_to_idea = {executor.submit(self.generate_test_case, task_description, idea, prompt_inputs_spec): idea for idea in ideas}
 
             for future in concurrent.futures.as_completed(future_to_idea):
                 try:
@@ -513,10 +470,7 @@ class PromptEvaluator:
             {extra_criteria}
             </extra_important_criteria>
             """
-            extra_criteria_section = self.render(
-                dedent(extra_criteria_template),
-                {"extra_criteria": extra_criteria},
-            )
+            extra_criteria_section = self.render(dedent(extra_criteria_template), {"extra_criteria": extra_criteria})
 
         eval_template = """
         Your task is to evaluate the following AI-generated solution with EXTREME RIGOR.
@@ -573,25 +527,12 @@ class PromptEvaluator:
         }}
         """
 
-        eval_prompt = self.render(
-            dedent(eval_template),
-            {
-                "task_description": test_case["task_description"],
-                "prompt_inputs": prompt_inputs,
-                "output": output,
-                "solution_criteria": "\n".join(test_case["solution_criteria"]),
-                "extra_criteria_section": extra_criteria_section,
-            },
-        )
+        eval_prompt = self.render(dedent(eval_template), {"task_description": test_case["task_description"], "prompt_inputs": prompt_inputs, "output": output, "solution_criteria": "\n".join(test_case["solution_criteria"]), "extra_criteria_section": extra_criteria_section})
 
         messages = []
         add_user_message(messages, eval_prompt)
         add_assistant_message(messages, "```json")
-        eval_text = chat(
-            messages,
-            stop_sequences=["```"],
-            temperature=0.0,
-        )
+        eval_text = chat(messages, stop_sequences=["```"], temperature=0.0)
         return json.loads(eval_text)
 
     def run_test_case(self, test_case, run_prompt_function, extra_criteria=None):
@@ -609,14 +550,7 @@ class PromptEvaluator:
             "reasoning": reasoning,
         }
 
-    def run_evaluation(
-        self,
-        run_prompt_function,
-        dataset_file,
-        extra_criteria=None,
-        json_output_file="output.json",
-        html_output_file="output.html",
-    ):
+    def run_evaluation(self, run_prompt_function, dataset_file, extra_criteria=None, json_output_file="output.json", html_output_file="output.html"):
         """Run evaluation on all test cases in the dataset."""
         with open(dataset_file, "r") as f:
             dataset = json.load(f)
@@ -626,18 +560,8 @@ class PromptEvaluator:
         total = len(dataset)
         last_reported_percentage = 0
 
-        with concurrent.futures.ThreadPoolExecutor(
-            max_workers=self.max_concurrent_tasks
-        ) as executor:
-            future_to_test_case = {
-                executor.submit(
-                    self.run_test_case,
-                    test_case,
-                    run_prompt_function,
-                    extra_criteria,
-                ): test_case
-                for test_case in dataset
-            }
+        with concurrent.futures.ThreadPoolExecutor(max_workers=self.max_concurrent_tasks) as executor:
+            future_to_test_case = {executor.submit(self.run_test_case, test_case, run_prompt_function, extra_criteria): test_case for test_case in dataset}
 
             for future in concurrent.futures.as_completed(future_to_test_case):
                 result = future.result()

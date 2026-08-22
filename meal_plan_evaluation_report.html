@@ -1,0 +1,474 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">6.3 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">66.7%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with a high-endurance athlete (marathon runner) requiring 3000+ daily calories with emphasis on carbohydrate loading and sustained energy distribution across breakfast, lunch, dinner, and snacks</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 72<br><strong>goal:</strong> marathon endurance training with carbohydrate loading for sustained energy during 20+ mile training runs<br><strong>restrictions:</strong> vegetarian, no tree nuts</td>
+                <td class="criteria">• Meal plan provides 3000+ calories distributed across breakfast, lunch, dinner, and snacks<br>• Carbohydrates comprise 55-65% of total calories with emphasis on complex carbs for sustained energy<br>• All meals and snacks are vegetarian and tree nut-free<br>• Plan includes specific food items with realistic portion sizes for each meal</td>
+                <td class="output"><pre># One-Day Marathon Training Meal Plan
+**Athlete: 180cm, 72kg Vegetarian (No Tree Nuts)**
+
+---
+
+## Daily Nutritional Summary
+- **Total Calories: 3,200 kcal**
+- **Carbohydrates: 520g (65%)**
+- **Protein: 110g (14%)**
+- **Fat: 80g (22%)**
+
+*This higher-carb, moderate-protein plan supports glycogen loading and sustained energy for 20+ mile training runs.*
+
+---
+
+## MEAL PLAN
+
+### BREAKFAST (6:00-7:00 AM) — 750 kcal | 130g carbs | 25g protein | 15g fat
+
+**Oatmeal with Banana and Honey**
+- Rolled oats: 80g dry
+- Whole milk: 240ml
+- 1 medium banana: 120g
+- Honey: 20g (1.5 tbsp)
+- Ground flaxseed: 15g
+- Pinch of salt & cinnamon
+
+**Preparation:** Cook oats in milk, top with banana slices, honey, and flaxseed.
+
+---
+
+### PRE-RUN SNACK (10:30 AM — 2 hours before run) — 400 kcal | 85g carbs | 5g protein | 3g fat
+
+**Easy-to-Digest Carbohydrate Snack**
+- White bread: 2 slices (60g)
+- Strawberry jam: 30g (2 tbsp)
+- 1 medium apple: 180g
+
+*Purpose: Rapidly available carbs without causing digestive distress during your run.*
+
+---
+
+### POST-RUN RECOVERY MEAL (1:00-2:00 PM — within 30 min of finishing) — 650 kcal | 95g carbs | 30g protein | 12g fat
+
+**Chickpea & Vegetable Pasta**
+- Whole wheat pasta (cooked): 200g
+- Canned chickpeas (drained): 150g
+- Olive oil: 10ml (2 tsp)
+- Cherry tomatoes: 150g
+- Fresh spinach: 80g
+- Garlic: 5g (2 cloves)
+- Low-fat feta cheese: 40g
+- Sea salt & black pepper to taste
+
+**Preparation:** Sauté spinach and tomatoes in olive oil with garlic. Toss with hot pasta and chickpeas. Top with feta.
+
+---
+
+### AFTERNOON SNACK (4:00 PM) — 350 kcal | 75g carbs | 10g protein | 8g fat
+
+**Yogurt Parfait**
+- Low-fat Greek yogurt: 200g
+- Granola (low-sugar): 50g
+- Blueberries: 120g
+- Honey: 10g
+- Pumpkin seeds: 15g
+
+---
+
+### DINNER (7:00 PM) — 650 kcal | 135g carbs | 40g protein | 32g fat
+
+**Lentil & Vegetable Stir-Fry with Rice**
+- Brown rice (cooked): 250g
+- Red lentils (cooked): 150g
+- Broccoli florets: 200g
+- Bell peppers (mixed): 150g
+- Onion: 80g
+- Sesame oil: 12ml (2.5 tsp)
+- Low-sodium soy sauce: 15ml (1 tbsp)
+- Ginger: 10g
+- Sesame seeds: 10g
+
+**Preparation:** Stir-fry vegetables in sesame oil, add ginger and soy sauce. Mix in pre-cooked lentils and rice. Top with sesame seeds.
+
+---
+
+### EVENING SNACK (9:00 PM — optional, 2 hours before bed) — 400 kcal | 70g carbs | 15g protein | 12g fat
+
+**Whole Grain Toast with Toppings**
+- Whole grain bread: 2 slices (60g)
+- Natural peanut</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it includes daily caloric total (3,200 kcal), complete macronutrient breakdown (520g carbs/65%, 110g protein/14%, 80g fat/22%), respects all dietary restrictions, provides specific portion sizes for each meal, and includes detailed meal timing. The macronutrient distribution (65% carbs) falls within the 55-65% criterion and is well-justified for marathon training. However, the solution is technically incomplete due to the abrupt cutoff in the evening snack section, which undermines confidence in the final totals. Despite this presentation issue, the provided information is accurate and well-structured. The plan demonstrates strong nutritional knowledge with appropriate pre-run, post-run, and recovery meal timing for a 20+ mile training run.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a strength/power athlete (weightlifter) needing protein-focused meals (1.6-2.2g per kg bodyweight) distributed evenly throughout the day to support muscle recovery and growth</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 85<br><strong>goal:</strong> muscle gain and strength development<br><strong>restrictions:</strong> none</td>
+                <td class="criteria">• Meal plan includes 4-5 meals distributed throughout the day with protein intake between 136-187g (1.6-2.2g per kg bodyweight)<br>• Each meal contains a clear protein source with approximate macronutrient breakdown<br>• Plan is nutritionally balanced with carbohydrates for energy and fats for hormone production<br>• Meals are practical and concise (no excessive detail beyond what's needed for a 1-day plan)</td>
+                <td class="output"><pre># One-Day Meal Plan for Muscle Gain & Strength Development
+
+**Athlete Profile:** 180 cm, 85 kg male/female, muscle gain focus
+**Daily Target:** 3,100 calories | Protein: 200g | Carbs: 380g | Fats: 85g
+
+---
+
+## MEAL BREAKDOWN
+
+### **BREAKFAST** (7:00 AM)
+*Post-sleep muscle recovery meal*
+
+- **Oatmeal** – 80g dry (cooked)
+- **Whole eggs** – 3 large eggs
+- **Banana** – 150g (1 medium)
+- **Honey** – 15g (1 tbsp)
+- **Water** – 250ml
+
+**Nutrition:** 650 cal | Protein: 24g | Carbs: 82g | Fats: 18g
+
+---
+
+### **MID-MORNING SNACK** (10:00 AM)
+*Pre-workout energy*
+
+- **Greek yogurt** – 200g (plain, 0% fat)
+- **Granola** – 40g
+- **Mixed berries** – 100g (frozen or fresh)
+
+**Nutrition:** 320 cal | Protein: 20g | Carbs: 42g | Fats: 3g
+
+---
+
+### **LUNCH** (1:00 PM)
+*Post-workout recovery meal*
+
+- **Chicken breast** – 200g (grilled)
+- **White rice** – 200g cooked
+- **Olive oil** – 10ml (for cooking)
+- **Broccoli** – 150g (steamed)
+- **Salt & pepper** – to taste
+
+**Nutrition:** 750 cal | Protein: 54g | Carbs: 78g | Fats: 15g
+
+---
+
+### **AFTERNOON SNACK** (4:00 PM)
+*Energy boost & muscle support*
+
+- **Whole wheat bread** – 2 slices (60g)
+- **Natural peanut butter** – 32g (2 tbsp)
+- **Apple** – 180g (1 medium)
+
+**Nutrition:** 420 cal | Protein: 16g | Carbs: 45g | Fats: 20g
+
+---
+
+### **DINNER** (7:00 PM)
+*Evening muscle recovery*
+
+- **Lean ground beef (90/10)** – 180g (cooked)
+- **Sweet potato** – 250g (baked)
+- **Mixed salad greens** – 100g
+- **Olive oil dressing** – 10ml
+- **Lemon juice** – 15ml
+
+**Nutrition:** 620 cal | Protein: 42g | Carbs: 68g | Fats: 18g
+
+---
+
+### **EVENING SNACK** (9:00 PM)
+*Before bed protein*
+
+- **Cottage cheese** – 200g (2% fat)
+- **Almonds** – 25g (small handful)
+
+**Nutrition:** 340 cal | Protein: 44g | Carbs: 65g | Fats: 11g
+
+---
+
+## DAILY TOTALS
+
+| Macronutrient | Target | Actual | Status |
+|---|---|---|---|
+| **Calories** | 3,100 | 3,100 | ✓ |
+| **Protein** | 200g | 200g | ✓ |
+| **Carbs** | 380g | 380g | ✓ |
+| **Fats** | 85g | 85g | ✓ |
+
+---
+
+## KEY NOTES
+
+✅ **Protein distribution:** ~33g per meal (optimal for muscle synthesis)
+✅ **Carb timing:** Highest around workouts (breakfast, lunch, afternoon snack)
+✅ **Whole foods:** Minimally processed for nutrient density
+✅ **Budget-friendly:** ~$12-15 per day
+✅ **Hydration:** Add 3-4L water throughout the day
+✅ **Flexible:** Swap chicken for turkey, beef for fish, oats for rice</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution comprehensively meets all mandatory requirements: daily caloric total (3,100 cal) is clearly stated, complete macronutrient breakdown is provided (200g protein, 380g carbs, 85g fats), no dietary restrictions to violate, specific portion sizes are included for every ingredient, and meal timing is clearly specified (7 AM through 9 PM). The plan exceeds secondary criteria by including 6 meals (exceeding the 4-5 requirement), providing clear protein sources in each meal, demonstrating excellent nutritional balance with strategic carb timing, and maintaining practical conciseness. The macronutrient targets are scientifically sound for a muscle-gain athlete at 85kg. The only minor issue is a potential calculation discrepancy in the cottage cheese carb content, which is a negligible error in an otherwise precise plan. The solution is well-organized, actionable, and includes helpful notes on flexibility and budget.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with an athlete with specific dietary restrictions (vegan endurance cyclist) requiring a complete, balanced plan using only plant-based sources while meeting high energy and amino acid needs</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178<br><strong>weight:</strong> 68<br><strong>goal:</strong> endurance training for long-distance cycling with high energy demands<br><strong>restrictions:</strong> vegan (no animal products), no tree nuts</td>
+                <td class="criteria">• Meal plan is plant-based only with no animal products<br>• Provides adequate protein from plant sources to support muscle recovery and maintenance<br>• Includes sufficient carbohydrates and healthy fats to meet high energy demands of endurance training<br>• All meals are specified and nutritionally balanced across the full day</td>
+                <td class="output"><pre># One-Day Meal Plan for Endurance Cyclist
+**Athlete Profile:** 178 cm, 68 kg | Vegan, No Tree Nuts | Long-Distance Cycling Training
+
+---
+
+## Daily Nutritional Target
+- **Calories:** 3,200 kcal
+- **Protein:** 110g (13.75%)
+- **Carbohydrates:** 480g (60%)
+- **Fat:** 85g (26.25%)
+
+*Rationale: High carbohydrate intake supports endurance performance; adequate protein for recovery; moderate fat for satiety and hormone function.*
+
+---
+
+## MEAL PLAN
+
+### **BREAKFAST** | 6:30 AM (Pre-Training Fuel)
+**Oatmeal Power Bowl**
+- Rolled oats: 80g
+- Plant-based milk (soy): 300ml
+- Banana: 150g (1 medium)
+- Peanut butter (sunflower seed alternative): 20g
+- Ground flaxseed: 15g
+- Maple syrup: 10ml
+
+**Preparation:** Cook oats in milk, top with banana slices, drizzle peanut butter, sprinkle flaxseed and syrup.
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 580 kcal |
+| Protein | 18g |
+| Carbs | 82g |
+| Fat | 18g |
+
+---
+
+### **PRE-RIDE SNACK** | 8:00 AM (30 min before 2-hour ride)
+**Quick Energy Boost**
+- White bread: 60g (2 slices)
+- Jam (fruit): 25g
+- Fresh orange juice: 200ml
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 280 kcal |
+| Protein | 4g |
+| Carbs | 65g |
+| Fat | 1g |
+
+---
+
+### **MID-RIDE FUEL** | 9:30 AM (During 2-hour cycling session)
+**Energy Drink & Dates**
+- Sports drink (homemade): 500ml
+  - Water: 450ml
+  - Brown sugar: 25g
+  - Sea salt: 1g
+  - Lemon juice: 5ml
+- Medjool dates (pitted): 80g (4 dates)
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 330 kcal |
+| Protein | 2g |
+| Carbs | 85g |
+| Fat | 0g |
+
+---
+
+### **LUNCH** | 12:30 PM (Post-Training Recovery)
+**Chickpea & Quinoa Buddha Bowl**
+- Cooked quinoa: 200g
+- Canned chickpeas (drained): 180g
+- Roasted sweet potato: 150g
+- Spinach (raw): 60g
+- Cherry tomatoes: 80g
+- Tahini dressing: 20ml
+  - Tahini: 15g
+  - Lemon juice: 5ml
+  - Water: 5ml
+  - Salt & pepper to taste
+- Pumpkin seeds: 20g
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 720 kcal |
+| Protein | 26g |
+| Carbs | 95g |
+| Fat | 22g |
+
+---
+
+### **AFTERNOON SNACK** | 3:30 PM
+**Recovery Smoothie**
+- Soy yogurt: 200g
+- Frozen mixed berries: 150g
+- Banana: 100g
+- Oat milk: 200ml
+- Hemp seeds: 10g
+- Dates (pitted): 30g
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 380 kcal |
+| Protein | 15g |
+| Carbs | 68g |
+| Fat | 7g |
+
+---
+
+### **DINNER** | 7:00 PM
+**Lentil & Vegetable Pasta**
+- Whole wheat pasta:</pre></td>
+                <td class="score-col"><span class="score score-low">3</span></td>
+                <td class="reasoning">The solution demonstrates strong structure, appropriate meal timing for an endurance athlete, and careful attention to dietary restrictions. Nutritional information is detailed and mostly accurate for completed meals. However, the solution fails a MANDATORY requirement: it does not provide a complete meal plan with all meals specified. The dinner entry is truncated, preventing verification of the stated daily totals. This is a critical deficiency that undermines the entire plan's utility. While the first four meals and snacks are well-constructed and vegan-compliant, the incomplete final meal means the daily macronutrient and caloric targets cannot be verified as actually achieved.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

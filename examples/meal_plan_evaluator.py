@@ -8,6 +8,10 @@ Run this script:
     python examples/meal_plan_evaluator.py
 """
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 from prompt_evaluation_engine import PromptEvaluator, add_user_message, chat
 
 
@@ -40,12 +44,7 @@ def main():
     print()
     
     # Generate dataset
-    dataset = evaluator.generate_dataset(
-        task_description=task_description,
-        prompt_inputs_spec=prompt_inputs_spec,
-        num_cases=3,
-        output_file="dataset.json",
-    )
+    dataset = evaluator.generate_dataset(task_description=task_description, prompt_inputs_spec=prompt_inputs_spec, num_cases=3, output_file="dataset.json")
     
     print(f"✓ Generated {len(dataset)} test cases")
     print()
@@ -81,10 +80,7 @@ def main():
     print()
     
     # Run evaluation
-    results = evaluator.run_evaluation(
-        run_prompt_function=run_prompt,
-        dataset_file="dataset.json",
-        extra_criteria="""
+    results = evaluator.run_evaluation(run_prompt_function=run_prompt, dataset_file="dataset.json", extra_criteria="""
         MANDATORY:
         - Must include daily caloric total
         - Must provide macronutrient breakdown (protein, carbs, fats)
@@ -96,10 +92,7 @@ def main():
         - Could include micronutrient breakdown
         - Could provide shopping list
         - Could include preparation tips
-        """,
-        json_output_file="meal_plan_evaluation_results.json",
-        html_output_file="meal_plan_evaluation_report.html",
-    )
+        """, json_output_file="meal_plan_evaluation_results.json", html_output_file="meal_plan_evaluation_report.html")
     
     print()
     print("=" * 70)
